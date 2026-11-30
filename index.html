@@ -1,0 +1,521 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OT国試 過去問ドリル</title>
+<style>
+:root{--bg:#f6f8f9;--card:#ffffff;--tx:#1b2a33;--sub:#64748b;--bd:#e2e8f0;--ac:#0d9488;--ac2:#4f46e5;--acsoft:#e6f4f1;--acx:#ffffff;--ok:#15803d;--okb:#e7f6ec;--okbd:#86c99a;--ng:#be123c;--ngb:#fff1f2;--ngbd:#f3a4b5;--navbg:rgba(255,255,255,.88);--sh:0 1px 2px rgba(15,45,55,.05),0 6px 18px rgba(15,45,55,.06);--shsm:0 1px 2px rgba(15,45,55,.05),0 3px 10px rgba(15,45,55,.05);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1418;--card:#172229;--tx:#e6edf1;--sub:#94a3b8;--bd:#2a3a44;--ac:#2dd4bf;--ac2:#818cf8;--acsoft:#12322e;--acx:#06201d;--ok:#86efac;--okb:#12301f;--okbd:#2f6b45;--ng:#fda4af;--ngb:#3a1620;--ngbd:#7c2d3e;--navbg:rgba(23,34,41,.88);--sh:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.30);--shsm:0 1px 2px rgba(0,0,0,.35),0 3px 10px rgba(0,0,0,.28);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1418;--card:#172229;--tx:#e6edf1;--sub:#94a3b8;--bd:#2a3a44;--ac:#2dd4bf;--ac2:#818cf8;--acsoft:#12322e;--acx:#06201d;--ok:#86efac;--okb:#12301f;--okbd:#2f6b45;--ng:#fda4af;--ngb:#3a1620;--ngbd:#7c2d3e;--navbg:rgba(23,34,41,.88);--sh:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.30);--shsm:0 1px 2px rgba(0,0,0,.35),0 3px 10px rgba(0,0,0,.28);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:21px;line-height:1.4;margin:6px 0 4px;font-weight:700;letter-spacing:.01em}h2{font-size:13px;margin:0 0 10px;color:var(--sub);font-weight:700;letter-spacing:.08em}
+.sub{color:var(--sub);font-size:13px;line-height:1.7}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px 16px;margin:14px 0;box-shadow:var(--sh)}
+label{display:block;font-size:13px;color:var(--sub);margin:12px 0 5px;font-weight:600}
+select,input[type=search]{width:100%;font:inherit;padding:11px 12px;min-height:44px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.chk{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:14px;color:var(--tx);min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--ac)}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:12px 14px;min-height:44px;box-shadow:var(--shsm)}
+button.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent;font-weight:700;width:100%;padding:14px 16px;min-height:48px;border-radius:14px;box-shadow:0 4px 14px rgba(13,148,136,.25)}
+button:disabled{opacity:.45;box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{font-size:13px;padding:8px 12px;min-height:36px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);box-shadow:none}
+.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:700}
+.pickbtn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;padding:12px 14px;min-height:48px;background:var(--bg);border-radius:12px}
+.pickbtn .parrow{color:var(--sub)}
+.pickpanel{border:1px solid var(--bd);border-radius:14px;margin-top:8px;background:var(--card);overflow:hidden;box-shadow:var(--sh)}
+.picklist{max-height:320px;overflow-y:auto;padding:6px 10px}
+.pickhead{font-size:12px;color:var(--sub);font-weight:700;letter-spacing:.05em;padding:12px 4px 3px}
+.pickrow{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:11px 6px;min-height:44px;border:0;border-bottom:1px solid var(--bd);background:none;border-radius:0;box-shadow:none}
+.pickrow:last-child{border-bottom:0}
+.pickrow .ck{flex:0 0 1.2em;color:var(--ac);font-weight:700;text-align:center}
+.pickrow .pv{flex:1}
+.pickrow.on{background:var(--acsoft);border-radius:8px}
+.pickrow.on .pv{font-weight:700}
+.pickbar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--bd)}
+.pickbar button{flex:1;padding:11px;min-height:44px}
+.pickbar .pdone{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent;font-weight:700}
+.q{white-space:pre-line;font-size:17.5px;line-height:1.8;margin:8px 0 16px;font-weight:500}
+.ch{display:flex;gap:12px;width:100%;text-align:left;margin:10px 0;padding:14px;min-height:48px;align-items:flex-start;line-height:1.6;background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--shsm)}
+.ch b{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;min-width:28px;border-radius:50%;background:var(--bg);border:1px solid var(--bd);color:var(--sub);font-size:14px;line-height:1;margin-top:1px}
+.ch.pick{border-color:var(--ac);background:var(--acsoft);box-shadow:inset 0 0 0 1px var(--ac)}
+.ch.pick b{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.ch.ok{background:var(--okb);border-color:var(--okbd);color:var(--ok)}
+.ch.ok b{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ch.ng{background:var(--ngb);border-color:var(--ngbd);color:var(--ng)}
+.ch.ng b{background:var(--ng);color:#fff;border-color:var(--ng)}
+.res{font-size:18px;font-weight:700;margin:14px 0 4px}.res.ok{color:var(--ok)}.res.ng{color:var(--ng)}
+#fb{scroll-margin-top:10px}.ansl{font-size:16px;margin:2px 0 0}.ansl b{font-size:17px}
+.bar{height:7px;background:var(--bd);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px}
+.meta{font-size:12px;color:var(--sub);margin-top:14px;line-height:1.7}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;color:var(--sub)}
+.link{background:none;border:0;color:var(--sub);padding:8px 6px;min-height:44px;text-decoration:underline;box-shadow:none}
+.srow{margin:18px 0}.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sbar{display:flex;height:12px;background:var(--bd);border-radius:99px;overflow:hidden;margin:7px 0}
+.sbar i{display:block;height:100%}.sbar .g{background:#22c55e}.sbar .r{background:#f43f5e}
+.btns{display:flex;gap:8px;margin-top:10px}.btns button{padding:8px 12px;font-size:13px;min-height:40px}
+.lg{font-size:13px}.lg .g{color:var(--ok);font-weight:700}.lg .r{color:var(--ng);font-weight:700}
+.exp{margin:16px 0 4px;padding-top:14px;border-top:1px solid var(--bd);white-space:pre-line;font-size:15px;line-height:1.8}.exp h2{margin-bottom:4px}
+.qnav{position:fixed;left:0;right:0;bottom:0;background:var(--navbg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--bd);box-shadow:0 -4px 18px rgba(15,45,55,.08);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.qnav .in{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;gap:10px}
+.qnav button{padding:11px 22px;min-height:44px;border-radius:99px;font-weight:600}
+.qimg{display:block;max-width:100%;margin:10px 0;border:1px solid var(--bd);border-radius:12px;background:#fff;cursor:zoom-in}.zoom{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:8px}.zoom img{max-width:100%;max-height:100%;background:#fff}
+.li{display:block;width:100%;text-align:left;margin:10px 0;padding:14px;min-height:44px;line-height:1.6;border-radius:14px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--shsm)}
+.li{cursor:pointer}
+.lih{display:flex;align-items:center;gap:8px}
+.lih .sub{flex:1}
+.bmk{background:none;border:0;box-shadow:none;min-height:36px;min-width:36px;padding:2px 6px;font-size:19px;line-height:1;color:var(--sub);border-radius:8px;flex:0 0 auto}
+.bmk.on{color:#d97706}
+@media(prefers-color-scheme:dark){.bmk.on{color:#fbbf24}}
+:root[data-theme="dark"] .bmk.on{color:#fbbf24}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style></head><body><main id="app"></main>
+<script>
+let BASE=[];
+const $=s=>document.querySelector(s),app=$('#app');
+let D=BASE.slice();
+const SEC=['実地','専門','共通'];
+const MIDMAP={};
+const bigKey=s=>{const m=/^([A-Z]+)\./.exec(s);return m?[m[1].length,m[1]]:[99,s]};
+const cmpBig=(a,b)=>{const x=bigKey(a),y=bigKey(b);return x[0]-y[0]||x[1].localeCompare(y[1])||a.localeCompare(b,'ja')};
+const secNorm=v=>/実地/.test(v||'')?'実地':/専門/.test(v||'')?'専門':/共通/.test(v||'')?'共通':'';
+const secOf=q=>!q.n?'未分類':q.n<=20?'実地':q.n<=50?'専門':'共通';
+const setD=x=>{D=BASE.filter(q=>!(q.r in x)).concat(...Object.values(x));D.forEach(q=>{if(q.m0===undefined)q.m0=q.mid;q.mid=MIDMAP[q.big+'||'+q.m0]||q.m0;if(!SEC.includes(q.sec))q.sec=secOf(q)})};
+setD({});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let st={};try{st=JSON.parse(localStorage.getItem('ot-drill')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ot-drill',JSON.stringify(st))}catch(e){}};
+const key=q=>q.r+'-'+q.id;
+const cntOf=q=>{const s=st[key(q)];return s?{ok:s.c,ng:s.n-s.c}:{ok:0,ng:0}};
+const cntTx=q=>{const c=cntOf(q);return '正解 '+c.ok+' ・ 誤答 '+c.ng};
+const cntHtml=q=>{const c=cntOf(q);return '<span class="lg"><span class="g">正解 '+c.ok+'</span> ・ <span class="r">誤答 '+c.ng+'</span></span>'};
+let bm=new Set();try{bm=new Set(JSON.parse(localStorage.getItem('ot-drill-bm')||'[]'))}catch(e){}
+const saveBm=()=>{try{localStorage.setItem('ot-drill-bm',JSON.stringify([...bm]))}catch(e){}};
+const isBm=q=>bm.has(key(q));
+let srs={};try{srs=JSON.parse(localStorage.getItem('ot-drill-srs')||'{}')}catch(e){}
+const saveSrs=()=>{try{localStorage.setItem('ot-drill-srs',JSON.stringify(srs))}catch(e){}};
+const SRS_IV=[1,3,7,14,30];
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayStr=()=>dstr(new Date());
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return dstr(d)};
+// 旧バージョンの保存データを正規化する: 欠けた項目はデフォルト値で補完し、成績・SRS・ブックマークは消さない
+(function normSaved(){
+  const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+  const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+  if(!isObj(st))st={};
+  for(const k of Object.keys(st)){
+    const e=st[k];
+    if(!isObj(e)){delete st[k];continue}
+    const n=Math.max(0,Math.floor(+e.n)||0);
+    st[k]={n,c:Math.max(0,Math.min(n,Math.floor(+e.c)||0)),last:e.last===undefined?1:(e.last?1:0)};
+  }
+  if(!isObj(srs))srs={};
+  for(const k of Object.keys(srs)){
+    const e=srs[k];
+    if(!isObj(e)){delete srs[k];continue}
+    const stg=Math.max(0,Math.min(SRS_IV.length-1,Math.floor(+e.st)||0));
+    srs[k]={st:stg,due:isDate(e.due)?e.due:todayStr(),last:isDate(e.last)?e.last:'',
+      b:e.b===undefined?stg:Math.max(0,Math.min(SRS_IV.length-1,Math.floor(+e.b)||0)),w:!!e.w};
+  }
+  bm=new Set([...bm].filter(x=>typeof x==='string'));
+  save();saveSrs();saveBm();
+})();
+function updSrs(q,ok){
+  const k=key(q),t=todayStr(),e=srs[k];
+  let b,w;
+  if(e&&e.last===t){b=(e.b!==undefined?e.b:e.st);w=!!e.w}
+  else{b=e?e.st:0;w=false}
+  if(ok){
+    if(w)srs[k]={st:1,due:addDays(t,SRS_IV[0]),last:t,b:b,w:true};
+    else srs[k]={st:Math.min(b+1,SRS_IV.length-1),due:addDays(t,SRS_IV[b]),last:t,b:b,w:false};
+  }
+  else srs[k]={st:0,due:t,last:t,b:b,w:true};
+  saveSrs();
+}
+const srsDue=()=>D.filter(q=>usable(q)).filter(q=>{const e=srs[key(q)];return e&&e.due<=todayStr()});
+function toggleBm(q,btn){const k=key(q);if(bm.has(k))bm.delete(k);else bm.add(k);saveBm();if(btn){const on=bm.has(k);btn.classList.toggle('on',on);btn.textContent=on?'\u2605':'\u2606'}}
+let _db;const idb=()=>_db||(_db=new Promise((res,rej)=>{const r=indexedDB.open('ot-drill-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const getImg=async n=>{try{const d=await idb();return await new Promise((res,rej)=>{const r=d.transaction('img').objectStore('img').get(n);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}catch(e){return null}};
+const F={tp:'',big:[],mid:[],sub:[],r:'',sec:'',kw:'',rel:false,mode:'new',order:'rand',n:'20'};
+let S=null;
+const uniq=a=>[...new Set(a)];
+const norm=s=>s.split('').sort().join('');
+const IM=q=>q.im||[];
+const EMB={"52_A001_fig1.webp": "imgs/52_A001_fig1.webp", "52_A002_fig1.webp": "imgs/52_A002_fig1.webp", "52_A008_fig1.webp": "imgs/52_A008_fig1.webp", "52_A009_fig1.webp": "imgs/52_A009_fig1.webp", "52_A013_fig1.webp": "imgs/52_A013_fig1.webp", "52_A026_fig1.webp": "imgs/52_A026_fig1.webp", "52_A043_fig1.webp": "imgs/52_A043_fig1.webp", "52_A077_fig1.webp": "imgs/52_A077_fig1.webp", "52_B001_fig1.webp": "imgs/52_B001_fig1.webp", "52_B002_fig1.webp": "imgs/52_B002_fig1.webp", "52_B003_fig1.webp": "imgs/52_B003_fig1.webp", "52_B005_fig1.webp": "imgs/52_B005_fig1.webp", "52_B006_fig1.webp": "imgs/52_B006_fig1.webp", "52_B007_fig1.webp": "imgs/52_B007_fig1.webp", "52_B008_fig1.webp": "imgs/52_B008_fig1.webp", "52_B009_fig1.webp": "imgs/52_B009_fig1.webp", "52_B012_fig1.webp": "imgs/52_B012_fig1.webp", "52_B076_fig1.webp": "imgs/52_B076_fig1.webp", "53_A001_fig1.webp": "imgs/53_A001_fig1.webp", "53_A002_fig1.webp": "imgs/53_A002_fig1.webp", "53_A003_fig1.webp": "imgs/53_A003_fig1.webp", "53_A005_fig1.webp": "imgs/53_A005_fig1.webp", "53_A006_fig1.webp": "imgs/53_A006_fig1.webp", "53_A007_fig1.webp": "imgs/53_A007_fig1.webp", "53_A008_fig1.webp": "imgs/53_A008_fig1.webp", "53_A009_fig1.webp": "imgs/53_A009_fig1.webp", "53_A010_fig1.webp": "imgs/53_A010_fig1.webp", "53_A012_fig1.webp": "imgs/53_A012_fig1.webp", "53_A076_fig1.webp": "imgs/53_A076_fig1.webp", "53_B001_fig1.webp": "imgs/53_B001_fig1.webp", "53_B002_fig1.webp": "imgs/53_B002_fig1.webp", "53_B003_fig1.webp": "imgs/53_B003_fig1.webp", "53_B004_fig1.webp": "imgs/53_B004_fig1.webp", "53_B005_fig1.webp": "imgs/53_B005_fig1.webp", "53_B007_fig1.webp": "imgs/53_B007_fig1.webp", "53_B008_fig1.webp": "imgs/53_B008_fig1.webp", "53_B012_fig1.webp": "imgs/53_B012_fig1.webp", "53_B033_fig1.webp": "imgs/53_B033_fig1.webp", "53_B042_fig1.webp": "imgs/53_B042_fig1.webp", "53_B072_fig1.webp": "imgs/53_B072_fig1.webp", "53_B076_fig1.webp": "imgs/53_B076_fig1.webp", "54_A001_fig1.webp": "imgs/54_A001_fig1.webp", "54_A002_fig1.webp": "imgs/54_A002_fig1.webp", "54_A003_fig1.webp": "imgs/54_A003_fig1.webp", "54_A004_fig1.webp": "imgs/54_A004_fig1.webp", "54_A005_fig1.webp": "imgs/54_A005_fig1.webp", "54_A007_fig1.webp": "imgs/54_A007_fig1.webp", "54_A009_fig1.webp": "imgs/54_A009_fig1.webp", "54_A010_fig1.webp": "imgs/54_A010_fig1.webp", "54_A041_fig1.webp": "imgs/54_A041_fig1.webp", "54_A073_fig1.webp": "imgs/54_A073_fig1.webp", "54_A081_fig1.webp": "imgs/54_A081_fig1.webp", "54_B001_fig1.webp": "imgs/54_B001_fig1.webp", "54_B002_fig1.webp": "imgs/54_B002_fig1.webp", "54_B003_fig1.webp": "imgs/54_B003_fig1.webp", "54_B004_fig1.webp": "imgs/54_B004_fig1.webp", "54_B005_fig1.webp": "imgs/54_B005_fig1.webp", "54_B010_fig1.webp": "imgs/54_B010_fig1.webp", "54_B013_fig1.webp": "imgs/54_B013_fig1.webp", "54_B054_fig1.webp": "imgs/54_B054_fig1.webp", "54_B059_fig1.webp": "imgs/54_B059_fig1.webp", "54_B072_fig1.webp": "imgs/54_B072_fig1.webp", "55_A001_fig1.webp": "imgs/55_A001_fig1.webp", "55_A002_fig1.webp": "imgs/55_A002_fig1.webp", "55_A003_fig1.webp": "imgs/55_A003_fig1.webp", "55_A004_fig1.webp": "imgs/55_A004_fig1.webp", "55_A005_fig1.webp": "imgs/55_A005_fig1.webp", "55_A006_fig1.webp": "imgs/55_A006_fig1.webp", "55_A007_fig1.webp": "imgs/55_A007_fig1.webp", "55_A012_fig1.webp": "imgs/55_A012_fig1.webp", "55_A059_fig1.webp": "imgs/55_A059_fig1.webp", "55_A089_fig1.webp": "imgs/55_A089_fig1.webp", "55_B001_fig1.webp": "imgs/55_B001_fig1.webp", "55_B002_fig1.webp": "imgs/55_B002_fig1.webp", "55_B004_fig1.webp": "imgs/55_B004_fig1.webp", "55_B006_fig1.webp": "imgs/55_B006_fig1.webp", "55_B008_fig1.webp": "imgs/55_B008_fig1.webp", "55_B010_fig1.webp": "imgs/55_B010_fig1.webp", "55_B011_fig1.webp": "imgs/55_B011_fig1.webp", "55_B034_fig1.webp": "imgs/55_B034_fig1.webp", "56_A001_fig1.webp": "imgs/56_A001_fig1.webp", "56_A002_fig1.webp": "imgs/56_A002_fig1.webp", "56_A003_fig1.webp": "imgs/56_A003_fig1.webp", "56_A005_fig1.webp": "imgs/56_A005_fig1.webp", "56_A008_fig1.webp": "imgs/56_A008_fig1.webp", "56_A009_fig1.webp": "imgs/56_A009_fig1.webp", "56_A012_fig1.webp": "imgs/56_A012_fig1.webp", "56_A042_fig1.webp": "imgs/56_A042_fig1.webp", "56_A060_fig1.webp": "imgs/56_A060_fig1.webp", "56_B001_fig1.webp": "imgs/56_B001_fig1.webp", "56_B003_fig1.webp": "imgs/56_B003_fig1.webp", "56_B004_fig1.webp": "imgs/56_B004_fig1.webp", "56_B006_fig1.webp": "imgs/56_B006_fig1.webp", "56_B007_fig1.webp": "imgs/56_B007_fig1.webp", "56_B008_fig1.webp": "imgs/56_B008_fig1.webp", "56_B009_fig1.webp": "imgs/56_B009_fig1.webp", "56_B012_fig1.webp": "imgs/56_B012_fig1.webp", "56_B013_fig1.webp": "imgs/56_B013_fig1.webp", "56_B071_fig1.webp": "imgs/56_B071_fig1.webp", "56_B090_fig1.webp": "imgs/56_B090_fig1.webp", "57_A001_fig1.webp": "imgs/57_A001_fig1.webp", "57_A002_fig1.webp": "imgs/57_A002_fig1.webp", "57_A005_fig1.webp": "imgs/57_A005_fig1.webp", "57_A007_fig1.webp": "imgs/57_A007_fig1.webp", "57_A009_fig1.webp": "imgs/57_A009_fig1.webp", "57_A010_fig1.webp": "imgs/57_A010_fig1.webp", "57_A012_fig1.webp": "imgs/57_A012_fig1.webp", "57_A014_fig1.webp": "imgs/57_A014_fig1.webp", "57_A060_fig1.webp": "imgs/57_A060_fig1.webp", "57_A070_fig1.webp": "imgs/57_A070_fig1.webp", "57_B001_fig1.webp": "imgs/57_B001_fig1.webp", "57_B002_fig1.webp": "imgs/57_B002_fig1.webp", "57_B003_fig1.webp": "imgs/57_B003_fig1.webp", "57_B004_fig1.webp": "imgs/57_B004_fig1.webp", "57_B005_fig1.webp": "imgs/57_B005_fig1.webp", "57_B007_fig1.webp": "imgs/57_B007_fig1.webp", "57_B008_fig1.webp": "imgs/57_B008_fig1.webp", "57_B013_fig1.webp": "imgs/57_B013_fig1.webp", "57_B022_fig1.webp": "imgs/57_B022_fig1.webp", "57_B059_fig1.webp": "imgs/57_B059_fig1.webp", "58_A001_fig1.webp": "imgs/58_A001_fig1.webp", "58_A004_fig1.webp": "imgs/58_A004_fig1.webp", "58_A005_fig1.webp": "imgs/58_A005_fig1.webp", "58_A006_fig1.webp": "imgs/58_A006_fig1.webp", "58_A007_fig1.webp": "imgs/58_A007_fig1.webp", "58_A010_fig1.webp": "imgs/58_A010_fig1.webp", "58_A011_fig1.webp": "imgs/58_A011_fig1.webp", "58_A012_fig1.webp": "imgs/58_A012_fig1.webp", "58_A071_fig1.webp": "imgs/58_A071_fig1.webp", "58_B001_fig1.webp": "imgs/58_B001_fig1.webp", "58_B003_fig1.webp": "imgs/58_B003_fig1.webp", "58_B005_fig1.webp": "imgs/58_B005_fig1.webp", "58_B006_fig1.webp": "imgs/58_B006_fig1.webp", "58_B009_fig1.webp": "imgs/58_B009_fig1.webp", "58_B010_fig1.webp": "imgs/58_B010_fig1.webp", "58_B012_fig1.webp": "imgs/58_B012_fig1.webp", "58_B013_fig1.webp": "imgs/58_B013_fig1.webp", "58_B039_fig1.webp": "imgs/58_B039_fig1.webp", "58_B059_fig1.webp": "imgs/58_B059_fig1.webp", "59_A001_fig1.webp": "imgs/59_A001_fig1.webp", "59_A002_fig1.webp": "imgs/59_A002_fig1.webp", "59_A003_fig1.webp": "imgs/59_A003_fig1.webp", "59_A004_fig1.webp": "imgs/59_A004_fig1.webp", "59_A006_fig1.webp": "imgs/59_A006_fig1.webp", "59_A008_fig1.webp": "imgs/59_A008_fig1.webp", "59_A011_fig1.webp": "imgs/59_A011_fig1.webp", "59_A027_fig1.webp": "imgs/59_A027_fig1.webp", "59_A060_fig1.webp": "imgs/59_A060_fig1.webp", "59_B001_fig1.webp": "imgs/59_B001_fig1.webp", "59_B003_fig1.webp": "imgs/59_B003_fig1.webp", "59_B007_fig1.webp": "imgs/59_B007_fig1.webp", "59_B007_fig2.webp": "imgs/59_B007_fig2.webp", "59_B008_fig1.webp": "imgs/59_B008_fig1.webp", "59_B008_fig2.webp": "imgs/59_B008_fig2.webp", "59_B009_fig1.webp": "imgs/59_B009_fig1.webp", "59_B010_fig1.webp": "imgs/59_B010_fig1.webp", "59_B072_fig1.webp": "imgs/59_B072_fig1.webp", "60_A001_fig1.webp": "imgs/60_A001_fig1.webp", "60_A002_fig1.webp": "imgs/60_A002_fig1.webp", "60_A003_fig1.webp": "imgs/60_A003_fig1.webp", "60_A006_fig1.webp": "imgs/60_A006_fig1.webp", "60_A006_fig2.webp": "imgs/60_A006_fig2.webp", "60_A009_fig1.webp": "imgs/60_A009_fig1.webp", "60_A010_fig1.webp": "imgs/60_A010_fig1.webp", "60_A033_fig1.webp": "imgs/60_A033_fig1.webp", "60_A050_fig1.webp": "imgs/60_A050_fig1.webp", "60_A051_fig1.webp": "imgs/60_A051_fig1.webp", "60_B001_fig1.webp": "imgs/60_B001_fig1.webp", "60_B002_fig1.webp": "imgs/60_B002_fig1.webp", "60_B004_fig1.webp": "imgs/60_B004_fig1.webp", "60_B006_fig1.webp": "imgs/60_B006_fig1.webp", "60_B007_fig1.webp": "imgs/60_B007_fig1.webp", "60_B008_fig1.webp": "imgs/60_B008_fig1.webp", "60_B009_fig1.webp": "imgs/60_B009_fig1.webp", "60_B010_fig1.webp": "imgs/60_B010_fig1.webp", "60_B013_fig1.webp": "imgs/60_B013_fig1.webp", "60_B015_fig1.webp": "imgs/60_B015_fig1.webp", "60_B024_fig1.webp": "imgs/60_B024_fig1.webp", "60_B056_fig1.webp": "imgs/60_B056_fig1.webp", "60_B071_fig1.webp": "imgs/60_B071_fig1.webp", "61_A001_fig1.webp": "imgs/61_A001_fig1.webp", "61_A002_fig1.webp": "imgs/61_A002_fig1.webp", "61_A003_fig1.webp": "imgs/61_A003_fig1.webp", "61_A058_fig1.webp": "imgs/61_A058_fig1.webp", "61_A072_fig1.webp": "imgs/61_A072_fig1.webp", "61_B001_fig1.webp": "imgs/61_B001_fig1.webp", "61_B002_fig1.webp": "imgs/61_B002_fig1.webp", "61_B007_fig1.webp": "imgs/61_B007_fig1.webp", "61_B009_fig1.webp": "imgs/61_B009_fig1.webp", "61_B010_fig1.webp": "imgs/61_B010_fig1.webp", "61_B011_fig1.webp": "imgs/61_B011_fig1.webp"};
+const SHOW_FIG=false; // 図の必要な問題を出すときは true にする
+const imgReady=q=>IM(q).length>0&&IM(q).every(n=>EMB[n]);
+const usable=q=>!q.ex&&(SHOW_FIG||!q.fig||imgReady(q));
+function inScope(q,skip){
+  for(const f of ['r','sec']) if(f!==skip&&F[f]&&q[f]!==F[f]) return false;
+  for(const f of ['big','mid','sub']) if(f!==skip&&F[f].length&&!F[f].includes(q[f])) return false;
+  return true;
+}
+function pruneMulti(){
+  for(const f of ['big','mid','sub']){
+    if(!F[f].length) continue;
+    const avail=new Set(D.filter(q=>usable(q)&&inScope(q,f)).map(q=>q[f]));
+    F[f]=F[f].filter(v=>avail.has(v));
+  }
+}
+function pickSummary(field){
+  const a=F[field]; if(!a.length) return '未選択';
+  return a.length===1?a[0]:a[0]+' ほか'+(a.length-1)+'件';
+}
+function pickOpts(field){
+  if(field==='big'){
+    const base=D.filter(q=>usable(q)&&inScope(q,'big'));
+    const m={};base.forEach(q=>m[q.big]=(m[q.big]||0)+1);
+    return Object.keys(m).sort(cmpBig).map(k=>({v:k,n:m[k]}));
+  }
+  if(field==='sub'){
+    const base=D.filter(q=>usable(q)&&inScope(q,'sub'));
+    const groups={};base.forEach(q=>{const g1=groups[q.big]||(groups[q.big]={});const g2=g1[q.mid]||(g1[q.mid]={});g2[q.sub]=(g2[q.sub]||0)+1});
+    const bigs=(F.big.length?F.big.slice():Object.keys(groups)).sort(cmpBig);
+    const out=[];
+    bigs.forEach(b=>{const gm=groups[b]||{};const mids=(F.mid.length?F.mid.filter(m=>gm[m]):Object.keys(gm)).sort();
+      mids.forEach(m=>{Object.keys(gm[m]||{}).sort().forEach(k=>out.push({v:k,n:gm[m][k],grp:b+' › '+m}))})});
+    return out;
+  }
+  const base=D.filter(q=>usable(q)&&inScope(q,'mid'));
+  const groups={};base.forEach(q=>{(groups[q.big]||(groups[q.big]={}))[q.mid]=(groups[q.big][q.mid]||0)+1});
+  const bigs=(F.big.length?F.big.slice():Object.keys(groups)).sort(cmpBig);
+  const out=[];
+  bigs.forEach(b=>{Object.keys(groups[b]||{}).sort().forEach(k=>out.push({v:k,n:groups[b][k],grp:b}))});
+  return out;
+}
+function optPick(field,label){
+  const head=`<label>${label}(複数選択可)</label>`;
+  const opts=pickOpts(field);
+  let rows='',lastGrp=null;
+  for(const o of opts){
+    if(o.grp&&o.grp!==lastGrp){rows+=`<div class="pickhead">${esc(o.grp)}</div>`;lastGrp=o.grp}
+    const on=F[field].includes(o.v);
+    rows+=`<button class="pickrow${on?' on':''}" data-pf="${field}" data-v="${esc(o.v)}"><span class="ck">${on?'\u2713':''}</span><span class="pv">${esc(o.v)}</span><span class="sub">(${o.n})</span></button>`;
+  }
+  return head+`<button class="pickbtn" data-pick="${field}"><span data-psum="${field}">${esc(pickSummary(field))}</span><span class="parrow">\u25be</span></button>`+
+   `<div class="pickpanel" data-panel="${field}" style="display:none"><div class="picklist">${rows||'<div class="sub">選択肢がありません</div>'}</div>`+
+   `<div class="pickbar"><button data-pclear="${field}">クリア</button><button class="pdone" data-pdone="${field}">閉じる（完了）</button></div></div>`;
+}
+const nz=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/・/g,'');
+const KATA={"parkinson": "パーキンソン", "brunnstrom": "ブルンストローム/ブルーンストローム", "alzheimer": "アルツハイマー", "lewy": "レビー", "guillain-barr": "ギランバレー", "guillain": "ギラン", "barre": "バレー", "duchenne": "デュシェンヌ", "wernicke": "ウェルニッケ", "korsakoff": "コルサコフ", "broca": "ブローカ", "barthel": "バーセル", "hoehn": "ホーン/ヘーン", "yahr": "ヤール", "zancolli": "ザンコリ/ザンコッリ", "steinbrocker": "スタインブロッカー", "erikson": "エリクソン", "romberg": "ロンベルグ", "golgi": "ゴルジ", "rorschach": "ロールシャッハ", "borg": "ボルグ/ボーグ", "colles": "コーレス/コリス", "perthes": "ペルテス", "froment": "フロマン", "thomas": "トーマス", "galant": "ギャラン/ガラント", "moro": "モロー", "babinski": "バビンスキー", "freud": "フロイト", "kohs": "コース", "pacini": "パチニ", "guyon": "ギヨン", "turner": "ターナー", "gerstmann": "ゲルストマン", "meissner": "マイスネル/マイスナー", "hoffer": "ホッファー", "bennett": "ベネット", "scarpa": "スカルパ", "ruffini": "ルフィニ", "cushing": "クッシング", "meyer": "マイヤー", "pinel": "ピネル", "kussmaul": "クスマウル", "huntington": "ハンチントン", "phalen": "ファーレン/フェイレン", "wallenberg": "ワレンベルグ/ワーレンベルグ", "henle": "ヘンレ", "ayres": "エアーズ", "chopart": "ショパール", "frenkel": "フレンケル", "kernig": "ケルニッヒ", "langerhans": "ランゲルハンス", "klinefelter": "クラインフェルター", "kleinfelter": "クラインフェルター", "becker": "ベッカー", "purkinje": "プルキンエ", "piaget": "ピアジェ", "rogers": "ロジャーズ", "maslow": "マズロー/マスロー", "brodmann": "ブロードマン", "jackson": "ジャクソン", "wilson": "ウィルソン/ウイルソン", "basedow": "バセドウ", "dandy-walker": "ダンディウォーカー", "dandy": "ダンディ", "walker": "ウォーカー", "arnold-chiari": "アーノルドキアリ", "chiari": "キアリ", "fallot": "ファロー", "monteggia": "モンテジア", "galeazzi": "ガレアッツィ", "dupuytren": "デュピュイトラン", "marfan": "マルファン", "koplik": "コプリック", "trendelenburg": "トレンデレンブルグ", "osgood-schlatter": "オスグッドシュラッター", "schlatter": "シュラッター", "sever": "セーバー", "charcot": "シャルコー", "asperger": "アスペルガー", "wenckebach": "ウェンケバッハ/ウェンケバッハ", "mobitz": "モビッツ", "gowers": "ガワーズ", "bobath": "ボバース", "fay": "フェイ", "bowlby": "ボウルビィ/ボールビー", "wolpe": "ウォルピ", "jung": "ユング", "skinner": "スキナー", "berg": "バーグ/ベルグ", "rancho": "ランチョ", "oddi": "オッディ", "willebrand": "ヴィレブランド/ウィレブランド", "wolff": "ウォルフ", "allis": "アリス", "rood": "ルード", "luschka": "ルシュカ", "magendie": "マジャンディ", "monro": "モンロー", "syme": "サイム", "pirogoff": "ピロゴフ", "boyd": "ボイド", "burkitt": "バーキット", "epstein": "エプスタイン", "malgaigne": "マルゲーニュ", "duverney": "デュベルネイ", "cotton": "コットン", "mcmurray": "マクマレー/マックマレー", "patrick": "パトリック", "recklinghausen": "レックリングハウゼン", "frohse": "フローゼ", "thompson": "トンプソン", "biot": "ビオー", "cheyne-stokes": "チェーンストークス", "stokes": "ストークス", "mendelsohn": "メンデルソン", "jakobson": "ヤコブソン", "erhardt": "エルハルト", "finkelstein": "フィンケルシュタイン", "thomsen": "トムセン", "liberman": "リバーマン", "eysenck": "アイゼンク", "sullivan": "サリバン", "shy-drager": "シャイドレーガー", "drager": "ドレーガー", "kabat-zinn": "カバットジン", "miller": "ミラー", "renshaw": "レンショウ", "barton": "バートン", "roland": "ローランド", "wilcoxon": "ウィルコクソン/ウイルコクソン", "kruskal-wallis": "クラスカルウォリス", "wallis": "ウォリス", "mann-whitney": "マンホイットニー", "whitney": "ホイットニー", "bergego": "ベルジェゴ", "landau": "ランドー/ランダウ", "bouchard": "ブシャール", "frenchay": "フレンチェイ", "lambert-eaton": "ランバートイートン", "eaton": "イートン", "prader-willi": "プラダーウィリー", "willi": "ウィリー", "horner": "ホルネル/ホーナー", "adson": "アドソン", "lhermitte": "レルミット", "myerson": "マイヤーソン", "oppenheimer": "オッペンハイマー", "fugl-meyer": "フーゲルマイヤー", "heberden": "ヘバーデン/エバーデン", "havers": "ハバース/ハヴァース", "rey": "レイ", "beck": "ベック", "smith": "スミス", "daniels": "ダニエルス", "down": "ダウン", "creutzfeldt-jakob": "クロイツフェルトヤコブ", "creutzfeldt": "クロイツフェルト", "jakob": "ヤコブ", "uhthoff": "ウートフ/ウホフ", "tinel": "チネル", "bowman": "ボーマン", "sharrard": "シャラード", "quervain": "ケルバン", "brown-sequard": "ブラウンセカール", "sequard": "セカール", "his": "ヒス", "katz": "カッツ", "larsen": "ラーセン", "lansbury": "ランズベリー", "jefferson": "ジェファーソン", "abbey": "アビー", "semmes-weinstein": "セムスワインスタイン", "weinstein": "ワインスタイン", "karvonen": "カルボーネン/カルボネン", "raven": "レーブン/レイブン", "glasgow": "グラスゴー", "karnofsky": "カルノフスキー", "jacoby": "ヤコビー", "sudeck": "ズデック/ジュデック", "buerger": "バージャー/ビュルガー", "garden": "ガーデン", "allen": "アレン", "morley": "モーリー", "codman": "コッドマン/コドマン", "valsalva": "バルサルバ/ヴァルサルバ", "adolf": "アドルフ", "philippe": "フィリップ", "jean": "ジャン", "catherine": "キャサリン", "west": "ウエスト/ウェスト", "wisconsin": "ウィスコンシン", "canadian": "カナディアン", "euroqol": "ユーロコール", "ross": "ロス", "las gue": "ラセーグ", "kienb ck": "キーンベック", "barthel index": "バーセルインデックス", "index": "インデックス", "scale": "スケール", "test": "テスト", "assessment": "アセスメント", "performance": "パフォーマンス", "occupational": "オキュペーショナル", "model": "モデル", "card": "カード", "sorting": "ソーティング", "trail": "トレイル", "making": "メイキング", "inventory": "インベントリー/インベントリ", "digit": "ディジット/デジット", "span": "スパン", "balance": "バランス", "status": "ステータス", "screening": "スクリーニング", "approach": "アプローチ", "empowerment": "エンパワーメント/エンパワメント", "monofilament": "モノフィラメント", "standard": "スタンダード", "precautions": "プリコーション", "community": "コミュニティ", "activities": "アクティビティ", "daily": "デイリー", "living": "リビング", "functional": "ファンクショナル", "clinical": "クリニカル", "cognitive": "コグニティブ", "depression": "デプレッション", "geriatric": "ジェリアトリック", "neuropsychiatric": "ニューロサイキアトリック", "behavioral": "ビヘイビアル", "psychological": "サイコロジカル", "symptoms": "シンプトム", "dementia": "ディメンシア", "coma": "コーマ", "interaction": "インタラクション", "training": "トレーニング", "metacognitive": "メタコグニティブ", "recovery": "リカバリー", "profile": "プロファイル", "questionnaire": "クエスチョネア", "rating": "レーティング", "examination": "エグザミネーション", "muscle": "マッスル", "key": "キー", "life": "ライフ", "revised": "リバイズド", "expanded": "エクスパンデッド", "management": "マネジメント", "illness": "イルネス", "apathy": "アパシー", "movement": "ムーブメント", "fatigue": "ファティーグ", "disease": "ディジーズ", "dressing": "ドレッシング", "squeezing": "スクイージング", "wright": "ライト", "support": "サポート", "placement": "プレイスメント", "individual": "インディビジュアル", "assertive": "アサーティブ", "treatment": "トリートメント", "type": "タイプ", "pain": "ペイン", "social": "ソーシャル", "house": "ハウス", "tree": "ツリー", "person": "パーソン", "alcoholics": "アルコホーリクス", "anonymous": "アノニマス", "mini-mental": "ミニメンタル", "mini": "ミニ", "mental": "メンタル", "state": "ステート", "grade": "グレード", "drop": "ドロップ", "arm": "アーム", "foot": "フット", "pat": "パット", "class": "クラス", "escrow": "エスクロウ", "chart": "チャート", "sofas": "ソファス/エスオーエフエーエス", "dasc": "ダスク", "moca": "モカ", "moca-j": "モカジェー", "behave": "ビヘーブ", "neo": "ネオ", "ham": "ハミルトン/ハム", "bdi": "ベック/ビーディーアイ", "stai": "スピルバーガー/エスティーエーアイ", "ravlt": "アールエーブイエルティー", "igg": "アイジージー", "ige": "アイジーイー", "iga": "アイジーエー", "igm": "アイジーエム", "igd": "アイジーディー", "mrna": "エムアールエヌエー", "trna": "ティーアールエヌエー", "spo2": "エスピーオーツー", "pco2": "ピーシーオーツー", "co2": "シーオーツー", "alb": "アルブミン", "pep": "ペップ", "htlv": "エイチティーエルブイ", "mect": "エムイーシーティー", "fim": "フィム/エフアイエム", "weefim": "ウィーフィム", "mets": "メッツ", "teacch": "ティーチ", "ph": "ペーハー/ピーエイチ", "nsaids": "エヌセイズ/エヌセイド", "vas": "バス/ブイエーエス", "asia": "アジア/エイジア", "cat": "キャット/シーエーティー", "amps": "アンプス", "pedi": "ペディ", "sias": "サイアス", "lasmi": "ラスミ", "bads": "バッズ", "copm": "コプム/シーオーピーエム", "act": "アクト/エーシーティー", "wais": "ウェイス", "soap": "ソープ", "near": "ニア/エヌイーエーアール", "osce": "オスキー", "icd": "アイシーディー", "sf": "エスエフ", "k-abc": "ケーエービーシー", "hds-r": "エイチディーエスアール", "bacs": "バクス", "bacs-j": "バクスジェー", "stef": "ステフ", "cars": "カーズ/シーエーアールエス", "adas": "エーダス", "nyha": "ニーハ/エヌワイエイチエー", "spect": "スペクト", "pet": "ペット", "craft": "クラフト", "cmop": "シーモップ", "macs": "マックス/エムエーシーエス", "pulses": "パルセス", "modapts": "モダプツ", "wisc": "ウィスク", "wppsi": "ウィプシー", "wms": "ダブリューエムエス", "wrap": "ラップ", "id": "アイディー", "ms": "エムエス", "williams": "ウィリアムズ", "lisfranc": "リスフラン", "attention": "アテンション", "expressed": "エクスプレスト", "emotion": "エモーション", "l-dopa": "エルドパ", "holter": "ホルター", "milani": "ミラニ", "arthritis": "アースライティス", "impact": "インパクト", "measurement": "メジャメント", "cognition": "コグニション", "timed": "タイムド", "mrs": "エムアールエス", "mmrc": "エムエムアールシー", "simmonds": "シモンズ", "barr": "バー", "rehab": "リハブ", "von": "フォン"};
+const KATA_R={};Object.entries(KATA).forEach(([e,ks])=>ks.split('/').forEach(k=>{const nk=nz(k);(KATA_R[nk]=KATA_R[nk]||[]).push(e)}));
+const LNAME={a:'エー',b:'ビー',c:'シー',d:'ディー',e:'イー',f:'エフ',g:'ジー',h:'エイチ',i:'アイ',j:'ジェー',k:'ケー',l:'エル',m:'エム',n:'エヌ',o:'オー',p:'ピー',q:'キュー',r:'アール',s:'エス',t:'ティー',u:'ユー',v:'ブイ',w:'ダブリュー',x:'エックス',y:'ワイ',z:'ゼット'};
+const ROMANW=new Set(['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII']);
+function aliasOf(text){
+  const toks=text.match(/[A-Za-z][A-Za-z0-9]*(?:[-'][A-Za-z][A-Za-z0-9]*)*/g)||[];
+  const low=toks.map(t=>t.toLowerCase()),out=new Set();
+  const addR=e=>{const ks=KATA[e];if(ks)ks.split('/').forEach(k=>out.add(k))};
+  const auto=t=>{if(/^[A-Z]{2,8}$/.test(t)&&!ROMANW.has(t)&&!KATA[t.toLowerCase()])out.add([...t].map(c=>LNAME[c.toLowerCase()]).join(''))};
+  toks.forEach((t,i)=>{
+    addR(low[i]);auto(t);
+    const lead=(t.match(/^[A-Za-z]+/)||[])[0];
+    if(lead&&lead!==t){addR(lead.toLowerCase());auto(lead)}
+    t.split('-').forEach(p=>{addR(p.toLowerCase());auto(p)});
+    if(i+1<toks.length)addR(low[i]+' '+low[i+1]);
+    if(i+2<toks.length)addR(low[i]+' '+low[i+1]+' '+low[i+2]);
+  });
+  return [...out].join(' ');
+}
+function qAlias(q,rel){
+  if(q._al===undefined){q._al=aliasOf([q.tg.join(' '),q.sub,q.mid,q.m0,q.q].join(' '));q._al1=aliasOf([q.rl.join(' '),q.c.join(' ')].join(' '))}
+  return rel?q._al+' '+q._al1:q._al;
+}
+function kwMatch(q){
+  const w=nz(F.kw).trim(); if(!w) return true;
+  let hay=[q.tg.join(' '),q.sub,q.mid,q.m0,q.q].join(' ');
+  if(F.rel) hay+=' '+q.rl.join(' ')+' '+q.c.join(' ');
+  hay=nz(hay+' '+qAlias(q,F.rel));
+  return w.split(/\s+/).every(t=>t.split('|').some(u=>{
+    if(!u) return false;
+    let alts=[u];
+    if(KATA[u])KATA[u].split('/').forEach(k=>alts.push(nz(k)));
+    if(KATA_R[u])alts.push(...KATA_R[u]);
+    return alts.some(x=>x&&hay.includes(x));
+  }));
+}
+function modeMatch(q){
+  const s=st[key(q)];
+  if(F.mode==='wrong') return !!s&&s.last===0;
+  if(F.mode==='wrongM') return !!s&&(s.n-s.c)>=2;
+  if(F.mode==='new') return !s;
+  return true;
+}
+const pool=()=>D.filter(q=>usable(q)&&inScope(q)&&kwMatch(q)&&tpMatch(q)&&modeMatch(q));
+function opt(field,label){
+  const base=D.filter(q=>usable(q)&&inScope(q,field));
+  const m={};base.forEach(q=>m[q[field]]=(m[q[field]]||0)+1);
+  const keys=field==='sec'?[...SEC,'未分類'].filter(x=>m[x]):field==='big'?Object.keys(m).sort(cmpBig):Object.keys(m).sort();
+  return `<label>${label}</label><select data-f="${field}"><option value="">すべて</option>`+
+   keys.map(k=>`<option value="${esc(k)}"${F[field]===k?' selected':''}>${esc(k)}(${m[k]})</option>`).join('')+`</select>`;
+}
+function home(){
+  pruneMulti();
+  const p=pool(),tot=D.filter(usable).length;
+  const done=D.filter(q=>st[key(q)]),cor=done.filter(q=>st[key(q)].c>0).length;
+  app.innerHTML=`<h1>OT国試 過去問ドリル</h1><div class="sub">全${tot}問 / 解いた${done.length}問(1回でも正解したのは${cor}問)</div>
+  <button id="st" style="width:100%;margin-top:10px">成績を見る(大分類ごとの正解・誤答)</button>
+  <button id="bmv" style="width:100%;margin-top:8px">ブックマークを見る(${D.filter(q=>isBm(q)).length})</button>
+  <button id="srv" style="width:100%;margin-top:8px">復習問題を見る(${srsDue().length})</button>
+  <div class="card"><h2>ジャンルで絞る</h2>
+  ${opt('r','回')}${opt('sec','出題区分')}${optPick('big','大分類')}${optPick('mid','中分類')}${optPick('sub','細分類')}
+  <label>キーワード(例: 胃 / 嚥下 / Parkinson。空白で複数指定)</label>
+  <input type="search" id="kw" value="${esc(F.kw)}" placeholder="タグ・分類名・問題文を検索">
+  <label>分野で探す(関連する語をまとめて検索)</label><div class="chips">${tpChips()}</div>
+  <label class="chk"><input type="checkbox" id="rel"${F.rel?' checked':''}>選択肢・関連タグも検索に含める</label></div>
+  <div class="card"><h2>出し方</h2>
+  <div class="row"><div><label>対象</label><select data-f="mode"><option value="new"${F.mode==='new'?' selected':''}>未回答のみ</option><option value="all"${F.mode==='all'?' selected':''}>すべて</option><option value="wrong"${F.mode==='wrong'?' selected':''}>前回まちがえた問題</option><option value="wrongM"${F.mode==='wrongM'?' selected':''}>複数回間違えた問題</option></select></div>
+  <div><label>順番</label><select data-f="order"><option value="rand"${F.order==='rand'?' selected':''}>ランダム</option><option value="seq"${F.order==='seq'?' selected':''}>回・問題番号順</option></select></div>
+  <div><label>問題数</label><select data-f="n">${['10','20','50','all'].map(v=>`<option value="${v}"${F.n===v?' selected':''}>${v==='all'?'全部':v}</option>`).join('')}</select></div></div>
+  </div>
+  <button class="pri" id="ls"${p.length?'':' disabled'}>該当問題を一覧で見る(${p.length}問)</button>
+  <button class="pri" id="go" style="margin-top:8px;background:var(--card);color:var(--tx);border-color:var(--bd)"${p.length?'':' disabled'}>${p.length?`この条件で始める(${p.length}問)`:'該当する問題がありません'}</button>
+    <div style="text-align:center;margin-top:14px"><button class="link" id="rs">成績をリセット</button></div>`;
+  app.querySelectorAll('select[data-f]').forEach(e=>e.onchange=()=>{F[e.dataset.f]=e.value;home()});
+  $('#kw').onchange=e=>{F.kw=e.target.value;home()};
+  app.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+    const p=app.querySelector('[data-panel="'+b.dataset.pick+'"]'),open=p.style.display!=='none';
+    app.querySelectorAll('[data-panel]').forEach(x=>x.style.display='none');
+    if(!open)p.style.display='';});
+  app.querySelectorAll('[data-pf]').forEach(r=>r.onclick=()=>{
+    const f=r.dataset.pf,v=r.dataset.v;
+    F[f]=F[f].includes(v)?F[f].filter(x=>x!==v):[...F[f],v];
+    const on=F[f].includes(v);r.classList.toggle('on',on);r.querySelector('.ck').textContent=on?'\u2713':'';
+    const sm=app.querySelector('[data-psum="'+f+'"]');if(sm)sm.textContent=pickSummary(f);});
+  app.querySelectorAll('[data-pclear]').forEach(b=>b.onclick=()=>{
+    const f=b.dataset.pclear;F[f]=[];
+    app.querySelectorAll('[data-pf="'+f+'"]').forEach(r=>{r.classList.remove('on');r.querySelector('.ck').textContent=''});
+    const sm=app.querySelector('[data-psum="'+f+'"]');if(sm)sm.textContent=pickSummary(f);});
+  app.querySelectorAll('[data-pdone]').forEach(b=>b.onclick=()=>home());
+  $('#rel').onchange=e=>{F.rel=e.target.checked;home()};
+  if(NOTE){const d=document.createElement('div');d.className='card';d.style.whiteSpace='pre-line';d.textContent=NOTE;app.prepend(d);NOTE=''}
+  $('#go').onclick=()=>start(p);$('#ls').onclick=()=>nav('list');$('#st').onclick=()=>nav('stats');$('#bmv').onclick=()=>nav('bm');$('#srv').onclick=()=>nav('srs');
+  app.querySelectorAll('[data-tp]').forEach(e=>e.onclick=()=>{F.tp=F.tp===e.dataset.tp?'':e.dataset.tp;home()});
+  arm($('#rs'),'もう一度タップすると成績をすべて消します',()=>{st={};save();srs={};saveSrs();home()});
+}
+function stats(){
+  const g={},T={t:0,ok:0,ng:0,n:0,c:0};
+  D.filter(usable).forEach(q=>{const s=st[key(q)],o=g[q.big]||(g[q.big]={t:0,ok:0,ng:0,n:0,c:0});
+    [o,T].forEach(x=>{x.t++;if(s){if(s.last)x.ok++;else x.ng++;x.n+=s.n;x.c+=s.c}})});
+  const row=(k,o,btn)=>{const a=o.ok+o.ng,pct=a?Math.round(o.ok/a*100):0;
+    return `<div class="srow"><div class="sh"><b>${esc(k)}</b><span class="sub">${a} / ${o.t}問を解いた</span></div>
+    <div class="sbar" role="img" aria-label="正解${o.ok}問、誤答${o.ng}問、未回答${o.t-a}問"><i class="g" style="width:${o.ok/o.t*100}%"></i><i class="r" style="width:${o.ng/o.t*100}%"></i></div>
+    <div class="lg"><span class="g">正解 ${o.ok}</span> ・ <span class="r">誤答 ${o.ng}</span> ・ 未回答 ${o.t-a}${a?` ・ 正答率 ${pct}%`:''}</div>
+    ${btn?`<div class="btns"><button data-w="${esc(k)}"${o.ng?'':' disabled'}>間違えた問題を見る(${o.ng})</button>${o.ng?`<button data-b="${esc(k)}" data-m="wrong">誤答を復習(${o.ng})</button>`:''}</div>`:''}</div>`};
+  const rows=Object.entries(g).sort((a,b)=>cmpBig(a[0],b[0])).map(([k,o])=>row(k,o,true)).join('');
+  app.innerHTML=`<div class="top"><button class="link" id="bk">← 戻る</button><span>成績</span></div><h1>成績</h1>
+  <div class="sub">各問題の「最後の回答」で数えています。延べ ${T.n}回答のうち ${T.c}回が正解です。</div>
+  <div class="card">${row('全体',T,false)}</div><div class="card"><h2>大分類ごと</h2>${rows}</div>`;
+  $('#bk').onclick=()=>up();
+  app.querySelectorAll('button[data-b]').forEach(b=>b.onclick=()=>{Object.assign(F,{tp:'',big:[b.dataset.b],mid:[],sub:[],kw:'',mode:b.dataset.m});up()});
+  app.querySelectorAll('button[data-w]').forEach(b=>b.onclick=()=>{WL=b.dataset.w;nav('wrong')});
+}
+let WL='';
+const liRow=(q,i)=>{const s=st[key(q)],m=s?(s.last?'<span class="g">○</span>':'<span class="r">×</span>'):'未';
+  return `<div class="li" data-i="${i}"><div class="lih"><span class="sub">${esc(q.r)} ${esc(q.k)} 問${q.n}・${esc(q.sub)}</span><span class="lg">${m}</span><button class="bmk${isBm(q)?' on':''}" data-bmk="${i}" aria-label="ブックマーク">${isBm(q)?'\u2605':'\u2606'}</button></div><div>${esc(q.q.replace(/\s+/g,' ').slice(0,60))}</div><div class="sub">${esc(q.tg.slice(0,4).join(' / '))}${q.tg.length?'　':''}${cntHtml(q)}</div></div>`};
+function wireList(p,from,rerender){
+  app.querySelectorAll('.li').forEach(el=>el.onclick=()=>{S={ans:{},l:p.slice(+el.dataset.i),i:0,ok:0,wrong:[],sel:[],done:false,from};nav('quiz')});
+  app.querySelectorAll('[data-bmk]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleBm(p[+b.dataset.bmk],b);if(rerender)rerender()});
+}
+function bmListView(){
+  const p=D.filter(q=>usable(q)&&isBm(q)).sort(cmpQ);
+  app.innerHTML=`<div class="top"><button class="link" id="bk">← 戻る</button><span>該当 ${p.length}問</span></div><h1>ブックマーク</h1>
+  <button class="pri" id="gs"${p.length?'':' disabled'} style="margin:10px 0">最初から解く(${p.length}問)</button>
+  ${p.length?'<div class="sub" style="margin-bottom:6px">問題をタップすると、その問題から一覧の順に解きます。</div>'+p.map((q,i)=>liRow(q,i)).join(''):'<div class="sub">ブックマークした問題がありません。</div>'}`;
+  $('#bk').onclick=()=>up();
+  $('#gs').onclick=()=>{S={ans:{},l:p.slice(),i:0,ok:0,wrong:[],sel:[],done:false,from:'bm'};nav('quiz')};
+  wireList(p,'bm',bmListView);
+}
+function srsListView(){
+  const p=srsDue().sort(cmpQ);
+  app.innerHTML=`<div class="top"><button class="link" id="bk">← 戻る</button><span>該当 ${p.length}問</span></div><h1>復習問題</h1>
+  <button class="pri" id="gs"${p.length?'':' disabled'} style="margin:10px 0">最初から解く(${p.length}問)</button>
+  ${p.length?'<div class="sub" style="margin-bottom:6px">問題をタップすると、その問題から一覧の順に解きます。</div>'+p.map((q,i)=>liRow(q,i)).join(''):'<div class="sub">期限が来た復習問題がありません。</div>'}`;
+  $('#bk').onclick=()=>up();
+  $('#gs').onclick=()=>{S={ans:{},l:p.slice(),i:0,ok:0,wrong:[],sel:[],done:false,from:'srs'};nav('quiz')};
+  wireList(p,'srs');
+}
+function wrongListView(){
+  const p=D.filter(q=>usable(q)&&q.big===WL).filter(q=>{const s=st[key(q)];return s&&s.last===0}).sort(cmpQ);
+  app.innerHTML=`<div class="top"><button class="link" id="bk">← 戻る</button><span>該当 ${p.length}問</span></div><h1>間違えた問題</h1>
+  <div class="sub">${esc(WL)} で最後に間違えた問題です。</div>
+  <button class="pri" id="gs"${p.length?'':' disabled'} style="margin:10px 0">最初から解く(${p.length}問)</button>
+  <div class="sub" style="margin-bottom:6px">問題をタップすると、その問題から一覧の順に解きます。</div>
+  ${p.map((q,i)=>liRow(q,i)).join('')}`;
+  $('#bk').onclick=()=>up();
+  $('#gs').onclick=()=>{S={ans:{},l:p.slice(),i:0,ok:0,wrong:[],sel:[],done:false,from:'wrong'};nav('quiz')};
+  wireList(p,'wrong');
+}
+function start(p){
+  let l=p.slice().sort(cmpQ);
+  const us=[],gm={};
+  l.forEach(q=>{if(q.gr){if(!gm[q.gr]){gm[q.gr]=[];us.push(gm[q.gr])}gm[q.gr].push(q)}else us.push([q])});
+  if(F.order==='rand'){for(let i=us.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[us[i],us[j]]=[us[j],us[i]]}}
+  l=[];for(const u of us){if(F.n!=='all'&&l.length>=+F.n)break;l.push(...u)}
+  S={ans:{},l,i:0,ok:0,wrong:[],sel:[],done:false,from:STK[STK.length-1]};nav('quiz');
+}
+const ansText=q=>q.a.map(a=>a.split('').join('・')).join(' または ');
+function show(){
+  if(S.i>=S.l.length) return result();
+  STK[STK.length-1]='quiz';
+  const q=S.l[S.i],multi=q.sel>1;
+  const nums=[1,2,3,4,5];
+  app.innerHTML=`<div class="top"><button class="link" id="back">やめる</button><span>${S.i+1} / ${S.l.length}</span></div>
+  <div class="bar"><i style="width:${S.i/S.l.length*100}%"></i></div>
+  <div class="card"><div class="lih"><span class="sub">${esc(q.r)} ${esc(q.k)} 問${q.n}${multi?' ・'+q.sel+'つ選ぶ':''} ・ <span id="qcnt">${cntTx(q)}</span></span><button class="bmk${isBm(q)?' on':''}" id="bmbtn" aria-label="ブックマーク">${isBm(q)?'\u2605':'\u2606'}</button></div>
+  <div class="q">${esc(q.q)}</div>
+  ${IM(q).length?'<div id="imgs"></div>':''}${q.fig&&!IM(q).length?`<div class="sub" style="margin-bottom:8px">※図・別冊が必要な問題です。元のPDFを見て答えてください。</div>`:''}
+  <div id="chs">${nums.map(n=>`<button class="ch" data-n="${n}"><b>${n}</b><span>${esc(q.c[n-1]||'(図を参照)')}</span></button>`).join('')}</div>
+  ${multi?`<button class="pri" id="ans" disabled>回答する(${q.sel}つ選んでください)</button>`:''}
+  <div id="fb"></div></div>
+  <div style="height:70px"></div><div class="qnav"><div class="in"><button id="qprev"${S.i?'':' disabled'}>← 戻る</button><button id="qnext">${S.i+1>=S.l.length?'結果を見る':'次へ →'}</button></div></div>`;
+  $('#back').onclick=()=>up();
+  $('#bmbtn').onclick=()=>toggleBm(q,$('#bmbtn'));
+  const qpv=$('#qprev'),qnx=$('#qnext');
+  if(qpv)qpv.onclick=()=>{if(S.i>0){S.i--;show();window.scrollTo(0,0)}};
+  if(qnx)qnx.onclick=()=>{S.i++;show();window.scrollTo(0,0)};
+  app.querySelectorAll('.ch').forEach(b=>b.onclick=()=>pick(q,b.dataset.n));
+  if(multi)$('#ans').onclick=()=>judge(q);
+  S.sel=[];S.done=false;loadImgs(q);
+}
+async function loadImgs(q){const box=$('#imgs');if(!box)return;
+  for(const n of IM(q)){const em=EMB[n],b=em?1:await getImg(n);if($('#imgs')!==box)return;
+    if(!b){const d=document.createElement('div');d.className='sub';d.textContent='画像「'+n+'」が見つかりません';box.appendChild(d);continue}
+    const im=new Image();im.src=em||URL.createObjectURL(b);im.alt=n;im.className='qimg';im.onclick=()=>zoom(im.src);box.appendChild(im)}}
+function zoom(src){const o=document.createElement('div');o.className='zoom';o.innerHTML='<img src="'+src+'" alt="">';o.onclick=()=>o.remove();document.body.appendChild(o)}
+function pick(q,n){
+  if(S.done) return;
+  if(q.sel===1){S.sel=[n];judge(q);return}
+  S.sel=S.sel.includes(n)?S.sel.filter(x=>x!==n):[...S.sel,n];
+  app.querySelectorAll('.ch').forEach(b=>b.classList.toggle('pick',S.sel.includes(b.dataset.n)));
+  const a=$('#ans');a.disabled=S.sel.length!==q.sel;
+}
+function judge(q){
+  S.done=true;
+  if(!S.ans)S.ans={};
+  const ok=q.a.some(a=>norm(a)===norm(S.sel.join('')));
+  const good=new Set(q.a.join('').split(''));
+  app.querySelectorAll('.ch').forEach(b=>{
+    const n=b.dataset.n;b.classList.remove('pick');
+    if(good.has(n))b.classList.add('ok');else if(S.sel.includes(n))b.classList.add('ng');
+  });
+  const k2=key(q),prev=S.ans[k2];
+  if(prev!==undefined){if(prev)S.ok--;else{const wi=S.wrong.indexOf(q);if(wi>=0)S.wrong.splice(wi,1)}}
+  S.ans[k2]=ok;
+  if(ok)S.ok++;else S.wrong.push(q);
+  if(!ok&&S.from==='srs')S.l.push(q);
+  const s=st[key(q)]||{n:0,c:0,last:1};s.n++;if(ok)s.c++;s.last=ok?1:0;st[key(q)]=s;save();updSrs(q,ok);
+  const qc=$('#qcnt');if(qc)qc.textContent=cntTx(q);
+  const last=S.i+1>=S.l.length,a=$('#ans');if(a)a.remove();
+  $('#fb').innerHTML=`<div class="res ${ok?'ok':'ng'}">${ok?'○ 正解':'× 不正解'}</div>
+  <div class="ansl">正答：<b>${esc(ansText(q))}</b>${q.a.length>1?'（どちらを選んでも正解）':''}</div>
+  ${q.e?`<div class="exp"><h2>解説</h2>${esc(q.e)}</div>`:''}
+  <div class="meta">${esc(q.big)} › ${esc(q.mid)} › ${esc(q.sub)}<br>タグ: ${esc(q.tg.join(' / '))}</div>
+  <button class="pri" id="nx" style="margin-top:14px">${last?'結果を見る':'次の問題へ'}</button>`;
+  $('#nx').onclick=()=>{S.i++;show();window.scrollTo(0,0)};
+  const qn=$('#qnext');if(qn)qn.textContent=S.i+1>=S.l.length?'結果を見る':'次へ →';
+  try{$('#nx').focus({preventScroll:true})}catch(e){$('#nx').focus()}
+  revealFb($('#fb'));
+}
+function revealFb(fb){
+  const go=()=>{const res=fb.querySelector('.res');if(!res)return;
+    const nav=document.querySelector('.qnav'),navTop=nav?nav.getBoundingClientRect().top:window.innerHeight;
+    const rt=res.getBoundingClientRect().top,ft=fb.getBoundingClientRect().top;
+    if((rt<0||ft>navTop-160)&&fb.scrollIntoView)fb.scrollIntoView({behavior:'smooth',block:'start'})};
+  if(window.requestAnimationFrame)requestAnimationFrame(go);else go();
+}
+function result(){
+  STK[STK.length-1]='result';
+  const n=S.l.length,w=S.wrong;
+  app.innerHTML=`<h1>結果</h1><div class="card"><div style="font-size:32px;font-weight:700">${S.ok} / ${n}</div>
+  <div class="sub">正答率 ${n?Math.round(S.ok/n*100):0}%</div></div>
+  ${w.length?`<div class="card"><h2>まちがえた問題(${w.length})</h2>${w.map(q=>`<div style="margin:8px 0">${esc(q.r)}${esc(q.k)} 問${q.n} <span class="sub">${esc(q.sub)}</span></div>`).join('')}</div>
+  <button class="pri" id="rt">まちがえた問題だけもう一度</button>`:''}
+  ${(S.from==='list'||S.from==='wrong'||S.from==='bm'||S.from==='srs')?'<button class="pri" id="bl" style="margin-top:10px">一覧にもどる</button>':''}
+  <button class="pri" id="hm" style="margin-top:10px;background:var(--card);color:var(--tx);border-color:var(--bd)">条件を選び直す</button>`;
+  if(w.length)$('#rt').onclick=()=>{S={ans:{},l:w.slice(),i:0,ok:0,wrong:[],sel:[],done:false,from:S.from};show()};
+  $('#hm').onclick=()=>up(STK.length-1);if(S.from==='list'||S.from==='wrong'||S.from==='bm'||S.from==='srs')$('#bl').onclick=()=>up();
+}
+const TOPICS={
+'骨・関節':['骨','関節','脊椎','靭帯','軟骨','リウマチ'],
+'尿・腎・泌尿器':['尿','腎','膀胱','泌尿','前立腺','透析'],
+'心臓・循環':['心臓','心不全','心筋','心電図','不整脈','血圧','血管','動脈','循環'],
+'呼吸':['呼吸','肺','気管','喘息','COPD','換気'],
+'消化器・栄養':['胃','腸','肝','膵','胆','消化','栄養','嚥下','摂食'],
+'脳・神経':['脳','神経','脊髄','失語','失行','失認','パーキンソン','麻痺'],
+'精神・認知症':['精神','統合失調','うつ','気分障害','不安','依存','認知症','発達障害'],
+'小児・発達':['小児','脳性麻痺','発達','乳児','幼児'],
+'肩・肘・手':['肩','肘','前腕','手関節','手指','上肢'],
+'内分泌・代謝':['糖尿','甲状腺','内分泌','代謝','インスリン'],
+'皮膚・熱傷':['皮膚','熱傷','褥瘡','創傷'],
+'義肢・装具':['義肢','義手','義足','装具','切断'],
+'福祉・制度':['制度','福祉','法律','介護保険','障害者']};
+const tpHit=(q,t)=>{const h=[q.tg.join(' '),(q.rl||[]).join(' '),q.big,q.mid,q.sub,q.q].join(' ');return TOPICS[t].some(w=>h.includes(w))};
+const tpMatch=q=>!F.tp||tpHit(q,F.tp);
+function tpChips(){const b=D.filter(q=>usable(q)&&inScope(q));return Object.keys(TOPICS).map(t=>`<button class="chip${F.tp===t?' on':''}" data-tp="${esc(t)}">${esc(t)} ${b.filter(q=>tpHit(q,t)).length}</button>`).join('')}
+const cmpQ=(a,b)=>a.r.localeCompare(b.r,'ja',{numeric:true})||a.k.localeCompare(b.k)||a.n-b.n;
+const condText=()=>{const a=[F.tp,F.r,F.sec,...F.big,...F.mid,...F.sub,F.kw].filter(Boolean);return a.length?a.join(' / '):'条件なし(すべて)'};
+function listView(){
+  const p=pool().sort(cmpQ);
+  app.innerHTML=`<div class="top"><button class="link" id="bk">← 戻る</button><span>該当 ${p.length}問</span></div><h1>該当問題の一覧</h1>
+  <div class="sub">${esc(condText())}</div>
+  <button class="pri" id="gs"${p.length?'':' disabled'} style="margin:10px 0">この条件で始める(${F.order==='rand'?'ランダム':'順番'}・${F.n==='all'?'全部':F.n+'問まで'})</button>
+  <div class="sub" style="margin-bottom:6px">問題をタップすると、その問題から一覧の順に解きます。</div>
+  ${p.map((q,i)=>liRow(q,i)).join('')}`;
+  $('#bk').onclick=()=>up();$('#gs').onclick=()=>start(p);
+  wireList(p,'list');
+}
+let STK=['home'],HOK=true,NOTE='';
+function arm(b,label,fn){let t;const o=b.textContent;b.onclick=()=>{if(b.dataset.arm){clearTimeout(t);fn();return}b.dataset.arm=1;b.textContent=label;t=setTimeout(()=>{delete b.dataset.arm;b.textContent=o},4000)}}
+function render(v){({home,list:listView,quiz:show,result,stats,wrong:wrongListView,bm:bmListView,srs:srsListView})[v]()}
+function nav(v){STK.push(v);try{history.pushState({d:STK.length-1},'')}catch(e){HOK=false}render(v);window.scrollTo(0,0)}
+function up(n=1){n=Math.min(n,STK.length-1);if(n<1)return;const L=STK.length;
+  if(HOK){try{history.go(-n);setTimeout(()=>{if(STK.length===L){STK.length-=n;render(STK[STK.length-1])}},300);return}catch(e){}}
+  STK.length-=n;render(STK[STK.length-1])}
+addEventListener('popstate',e=>{const d=(e.state&&e.state.d)||0;if(d>=STK.length)return;STK.length=d+1;render(STK[d]);window.scrollTo(0,0)});
+try{history.replaceState({d:0},'')}catch(e){}
+function parseCSV(t){
+  t=t.replace(/^\uFEFF/,'');const rows=[];let r=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===','){r.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';if(r.length>1||r[0]!=='')rows.push(r);r=[]}
+    else f+=c}
+  if(f!==''||r.length){r.push(f);rows.push(r)}
+  return rows}
+const TF=v=>/^(true|1|はい)$/i.test((v||'').trim());
+function toQ(h,r){
+  const g=k=>{const i=h.indexOf(k);return i<0?'':(r[i]||'').trim()};
+  const sp=s=>s?s.split(/[;；]/).map(x=>x.trim()).filter(Boolean):[];
+  const a=[g('正答1'),g('正答2'),g('正答3')].filter(Boolean);
+  return {id:g('id'),r:g('回'),k:g('区分'),n:+g('問番号')||0,dom:g('領域')||'未分類',big:g('大分類')||'未分類',mid:g('中分類')||'未分類',sub:g('細分類')||'未分類',
+    tg:sp(g('タグ')),rl:sp(g('関連タグ')),q:g('問題文'),c:[1,2,3,4,5].map(i=>g('選択肢'+i)),a,sel:+g('選ぶ数')||(a[0]||'1').length,fig:TF(g('図あり')),ex:TF(g('除外')),gr:g('連問グループ'),sec:secNorm(g('種別')),e:g('解説'),im:[]}}
+function deriveIm(q){
+  if(!q.fig)return[];
+  const kai=(q.r.match(/\d+/)||[''])[0],prefs=[q.id];
+  if(q.gr)q.gr.split('_').slice(1).forEach(x=>{if(x&&!prefs.includes(x))prefs.push(x)});
+  for(const p of prefs){const out=[];
+    for(let n=1;n<=4;n++){const name=kai+'_'+p+'_fig'+n+'.webp';if(EMB[name])out.push(name)}
+    if(out.length)return out}
+  return[]}
+async function loadData(){
+  app.innerHTML='<h1>OT国試 過去問ドリル</h1><div class="card">問題データを読み込んでいます…</div>';
+  try{
+    const all=[];
+    for(let kai=52;kai<=61;kai++){
+      const f='data/ot_exam_'+kai+'_touitsu2.csv';
+      const res=await fetch(f,{cache:'no-store'});
+      if(!res.ok)throw new Error(f+' を読み込めませんでした ('+res.status+')');
+      const rows=parseCSV(await res.text()),h=rows.shift()||[];
+      if(!['id','回','問題文'].every(k=>h.includes(k)))throw new Error(f+' の列名が合いません');
+      for(const r of rows){const q=toQ(h,r);if(q.id&&q.r&&q.q)all.push(q)}
+    }
+    if(!all.length)throw new Error('問題データが0件でした');
+    all.forEach(q=>{q.im=deriveIm(q)});
+    BASE=all;setD({});home();
+  }catch(e){
+    app.innerHTML='<h1>OT国試 過去問ドリル</h1><div class="card"><h2>データが読み込めませんでした</h2><div class="sub">問題データ(dataフォルダのCSV)を読み込めませんでした。通信状態とファイルの配置を確認して、再読み込みしてください。</div><button class="pri" style="margin-top:12px" onclick="location.reload()">再読み込み</button><div class="sub" style="margin-top:8px">'+esc(String(e&&e.message||e))+'</div></div>';
+  }
+}
+loadData();
+</script></body></html>
