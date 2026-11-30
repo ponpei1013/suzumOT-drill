@@ -264,7 +264,7 @@ function home(){
   <label>分野で探す(関連する語をまとめて検索)</label><div class="chips">${tpChips()}</div>
   <label class="chk"><input type="checkbox" id="rel"${F.rel?' checked':''}>選択肢・関連タグも検索に含める</label></div>
   <div class="card"><h2>出し方</h2>
-  <div class="row"><div><label>対象</label><select data-f="mode"><option value="new"${F.mode==='new'?' selected':''}>未回答のみ</option><option value="done"${F.mode==='done'?' selected':''}>解いたことのある問題</option><option value="all"${F.mode==='all'?' selected':''}>すべて</option><option value="wrong"${F.mode==='wrong'?' selected':''}>前回まちがえた問題</option><option value="wrongM"${F.mode==='wrongM'?' selected':''}>複数回間違えた問題</option></select></div>
+  <div class="row"><div><label>対象</label><select data-f="mode"><option value="new"${F.mode==='new'?' selected':''}>解いたことのない問題</option><option value="done"${F.mode==='done'?' selected':''}>解いたことのある問題</option><option value="all"${F.mode==='all'?' selected':''}>すべて</option><option value="wrong"${F.mode==='wrong'?' selected':''}>前回まちがえた問題</option><option value="wrongM"${F.mode==='wrongM'?' selected':''}>複数回間違えた問題</option></select></div>
   <div><label>順番</label><select data-f="order"><option value="rand"${F.order==='rand'?' selected':''}>ランダム</option><option value="seq"${F.order==='seq'?' selected':''}>回・問題番号順</option></select></div>
   <div><label>問題数</label><select data-f="n">${['10','20','50','all'].map(v=>`<option value="${v}"${F.n===v?' selected':''}>${v==='all'?'全部':v}</option>`).join('')}</select></div></div>
   </div>
