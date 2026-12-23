@@ -69,16 +69,20 @@ button:disabled{opacity:.45;box-shadow:none}
 @media(prefers-color-scheme:dark){.bmk.on{color:#fbbf24}}
 :root[data-theme="dark"] .bmk.on{color:#fbbf24}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-</style><script data-goatcounter="https://ponpei1013.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</head><body><main id="app"></main>
+</style><script data-goatcounter="https://ponpei1013.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body><main id="app"></main>
 <script>
 let BASE=[];
 const $=s=>document.querySelector(s),app=$('#app');
 let D=BASE.slice();
 const SEC=['実地','専門','共通'];
 const MIDMAP={};
+const BIGORDER=['解剖学','生理学・病理学','運動学','人間発達学・小児科学','臨床心理学','内科学','脳血管障害','神経変性・筋障害','精神医学・精神障害','整形外科学','脊髄損傷','老年期障害','リハビリテーション概論','作業療法概論','評価法','ADL','作業活動','義肢装具'];
 const bigKey=s=>{const m=/^([A-Z]+)\./.exec(s);return m?[m[1].length,m[1]]:[99,s]};
-const cmpBig=(a,b)=>{const x=bigKey(a),y=bigKey(b);return x[0]-y[0]||x[1].localeCompare(y[1])||a.localeCompare(b,'ja')};
+const cmpBig=(a,b)=>{const ia=BIGORDER.indexOf(a),ib=BIGORDER.indexOf(b);
+  if(ia>=0&&ib>=0)return ia-ib;
+  if(ia>=0)return -1;
+  if(ib>=0)return 1;
+  const x=bigKey(a),y=bigKey(b);return x[0]-y[0]||x[1].localeCompare(y[1])||a.localeCompare(b,'ja')};
 const secNorm=v=>/実地/.test(v||'')?'実地':/専門/.test(v||'')?'専門':/共通/.test(v||'')?'共通':'';
 const secOf=q=>!q.n?'未分類':q.n<=20?'実地':q.n<=50?'専門':'共通';
 const setD=x=>{D=BASE.filter(q=>!(q.r in x)).concat(...Object.values(x));D.forEach(q=>{if(q.m0===undefined)q.m0=q.mid;q.mid=MIDMAP[q.big+'||'+q.m0]||q.m0;if(!SEC.includes(q.sec))q.sec=secOf(q)})};
@@ -146,21 +150,27 @@ const EMB={"52_A001_fig1.webp": "imgs/52_A001_fig1.webp", "52_A002_fig1.webp": "
 const SHOW_FIG=false; // 図の必要な問題を出すときは true にする
 const imgReady=q=>IM(q).length>0&&IM(q).every(n=>EMB[n]);
 const usable=q=>!q.ex&&(SHOW_FIG||!q.fig||imgReady(q));
+const SEP='\u0001';
+const midKey=q=>q.big+SEP+q.mid;
+const subKey=q=>q.big+SEP+q.mid+SEP+q.sub;
+const keyLabel=v=>String(v).split(SEP).pop();
 function inScope(q,skip){
   for(const f of ['r','sec']) if(f!==skip&&F[f]&&q[f]!==F[f]) return false;
-  for(const f of ['big','mid','sub']) if(f!==skip&&F[f].length&&!F[f].includes(q[f])) return false;
+  if(skip!=='big'&&F.big.length&&!F.big.includes(q.big)) return false;
+  if(skip!=='mid'&&F.mid.length&&!F.mid.includes(midKey(q))) return false;
+  if(skip!=='sub'&&F.sub.length&&!F.sub.includes(subKey(q))) return false;
   return true;
 }
 function pruneMulti(){
   for(const f of ['big','mid','sub']){
     if(!F[f].length) continue;
-    const avail=new Set(D.filter(q=>usable(q)&&inScope(q,f)).map(q=>q[f]));
+    const avail=new Set(D.filter(q=>usable(q)&&inScope(q,f)).map(q=>f==='mid'?midKey(q):f==='sub'?subKey(q):q[f]));
     F[f]=F[f].filter(v=>avail.has(v));
   }
 }
 function pickSummary(field){
   const a=F[field]; if(!a.length) return '未選択';
-  return a.length===1?a[0]:a[0]+' ほか'+(a.length-1)+'件';
+  return a.length===1?keyLabel(a[0]):keyLabel(a[0])+' ほか'+(a.length-1)+'件';
 }
 function pickOpts(field){
   if(field==='big'){
@@ -173,15 +183,15 @@ function pickOpts(field){
     const groups={};base.forEach(q=>{const g1=groups[q.big]||(groups[q.big]={});const g2=g1[q.mid]||(g1[q.mid]={});g2[q.sub]=(g2[q.sub]||0)+1});
     const bigs=(F.big.length?F.big.slice():Object.keys(groups)).sort(cmpBig);
     const out=[];
-    bigs.forEach(b=>{const gm=groups[b]||{};const mids=(F.mid.length?F.mid.filter(m=>gm[m]):Object.keys(gm)).sort();
-      mids.forEach(m=>{Object.keys(gm[m]||{}).sort().forEach(k=>out.push({v:k,n:gm[m][k],grp:b+' › '+m}))})});
+    bigs.forEach(b=>{const gm=groups[b]||{};const mids=Object.keys(gm).filter(m=>!F.mid.length||F.mid.includes(b+SEP+m)).sort();
+      mids.forEach(m=>{Object.keys(gm[m]||{}).sort().forEach(k=>out.push({v:b+SEP+m+SEP+k,label:k,n:gm[m][k],grp:b+' › '+m}))})});
     return out;
   }
   const base=D.filter(q=>usable(q)&&inScope(q,'mid'));
   const groups={};base.forEach(q=>{(groups[q.big]||(groups[q.big]={}))[q.mid]=(groups[q.big][q.mid]||0)+1});
   const bigs=(F.big.length?F.big.slice():Object.keys(groups)).sort(cmpBig);
   const out=[];
-  bigs.forEach(b=>{Object.keys(groups[b]||{}).sort().forEach(k=>out.push({v:k,n:groups[b][k],grp:b}))});
+  bigs.forEach(b=>{Object.keys(groups[b]||{}).sort().forEach(k=>out.push({v:b+SEP+k,label:k,n:groups[b][k],grp:b}))});
   return out;
 }
 function optPick(field,label){
@@ -191,7 +201,7 @@ function optPick(field,label){
   for(const o of opts){
     if(o.grp&&o.grp!==lastGrp){rows+=`<div class="pickhead">${esc(o.grp)}</div>`;lastGrp=o.grp}
     const on=F[field].includes(o.v);
-    rows+=`<button class="pickrow${on?' on':''}" data-pf="${field}" data-v="${esc(o.v)}"><span class="ck">${on?'\u2713':''}</span><span class="pv">${esc(o.v)}</span><span class="sub">(${o.n})</span></button>`;
+    rows+=`<button class="pickrow${on?' on':''}" data-pf="${field}" data-v="${esc(encodeURIComponent(o.v))}"><span class="ck">${on?'\u2713':''}</span><span class="pv">${esc(o.label||o.v)}</span><span class="sub">(${o.n})</span></button>`;
   }
   return head+`<button class="pickbtn" data-pick="${field}"><span data-psum="${field}">${esc(pickSummary(field))}</span><span class="parrow">\u25be</span></button>`+
    `<div class="pickpanel" data-panel="${field}" style="display:none"><div class="picklist">${rows||'<div class="sub">選択肢がありません</div>'}</div>`+
@@ -265,7 +275,7 @@ function home(){
   <label>分野で探す(関連する語をまとめて検索)</label><div class="chips">${tpChips()}</div>
   <label class="chk"><input type="checkbox" id="rel"${F.rel?' checked':''}>選択肢・関連タグも検索に含める</label></div>
   <div class="card"><h2>出し方</h2>
-  <div class="row"><div><label>対象</label><select data-f="mode"><option value="new"${F.mode==='new'?' selected':''}>解いたことのない問題</option><option value="done"${F.mode==='done'?' selected':''}>解いたことのある問題</option><option value="all"${F.mode==='all'?' selected':''}>すべて</option><option value="wrong"${F.mode==='wrong'?' selected':''}>前回まちがえた問題</option><option value="wrongM"${F.mode==='wrongM'?' selected':''}>複数回間違えた問題</option></select></div>
+  <div class="row"><div><label>対象</label><select data-f="mode"><option value="new"${F.mode==='new'?' selected':''}>未回答のみ</option><option value="all"${F.mode==='all'?' selected':''}>すべて</option><option value="wrong"${F.mode==='wrong'?' selected':''}>前回まちがえた問題</option><option value="wrongM"${F.mode==='wrongM'?' selected':''}>複数回間違えた問題</option><option value="done"${F.mode==='done'?' selected':''}>一度解いたことがある問題</option></select></div>
   <div><label>順番</label><select data-f="order"><option value="rand"${F.order==='rand'?' selected':''}>ランダム</option><option value="seq"${F.order==='seq'?' selected':''}>回・問題番号順</option></select></div>
   <div><label>問題数</label><select data-f="n">${['10','20','50','all'].map(v=>`<option value="${v}"${F.n===v?' selected':''}>${v==='all'?'全部':v}</option>`).join('')}</select></div></div>
   </div>
@@ -279,7 +289,7 @@ function home(){
     app.querySelectorAll('[data-panel]').forEach(x=>x.style.display='none');
     if(!open)p.style.display='';});
   app.querySelectorAll('[data-pf]').forEach(r=>r.onclick=()=>{
-    const f=r.dataset.pf,v=r.dataset.v;
+    const f=r.dataset.pf,v=decodeURIComponent(r.dataset.v);
     F[f]=F[f].includes(v)?F[f].filter(x=>x!==v):[...F[f],v];
     const on=F[f].includes(v);r.classList.toggle('on',on);r.querySelector('.ck').textContent=on?'\u2713':'';
     const sm=app.querySelector('[data-psum="'+f+'"]');if(sm)sm.textContent=pickSummary(f);});
@@ -455,7 +465,7 @@ const tpHit=(q,t)=>{const h=[q.tg.join(' '),(q.rl||[]).join(' '),q.big,q.mid,q.s
 const tpMatch=q=>!F.tp||tpHit(q,F.tp);
 function tpChips(){const b=D.filter(q=>usable(q)&&inScope(q));return Object.keys(TOPICS).map(t=>`<button class="chip${F.tp===t?' on':''}" data-tp="${esc(t)}">${esc(t)} ${b.filter(q=>tpHit(q,t)).length}</button>`).join('')}
 const cmpQ=(a,b)=>a.r.localeCompare(b.r,'ja',{numeric:true})||a.k.localeCompare(b.k)||a.n-b.n;
-const condText=()=>{const a=[F.tp,F.r,F.sec,...F.big,...F.mid,...F.sub,F.kw].filter(Boolean);return a.length?a.join(' / '):'条件なし(すべて)'};
+const condText=()=>{const a=[F.tp,F.r,F.sec,...F.big,...F.mid.map(keyLabel),...F.sub.map(keyLabel),F.kw].filter(Boolean);return a.length?a.join(' / '):'条件なし(すべて)'};
 function listView(){
   const p=pool().sort(cmpQ);
   app.innerHTML=`<div class="top"><button class="link" id="bk">← 戻る</button><span>該当 ${p.length}問</span></div><h1>該当問題の一覧</h1>
